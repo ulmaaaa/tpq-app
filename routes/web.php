@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Guru\AbsensiController;
+use App\Http\Controllers\Guru\KelasSayaController;
+use App\Http\Controllers\Guru\NilaiController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -20,7 +23,7 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-// Pembuat halaman sementara: menampilkan judul dan tahap (M3, M4, ...) saat modul akan dibangun.
+// Pembuat halaman sementara: menampilkan judul dan tahap (M4, M5, ...) saat modul akan dibangun.
 $halaman = fn (string $judul, string $modul) => fn () => Inertia::render('Halaman', [
     'judul' => $judul,
     'modul' => $modul,
@@ -43,9 +46,15 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () us
 
 // GURU
 Route::middleware(['auth', 'role:guru'])->prefix('guru')->group(function () use ($halaman, $profil) {
-    Route::get('/kelas-saya', $halaman('Kelas saya', 'M3'));
-    Route::get('/absensi', $halaman('Absensi', 'M3'));
-    Route::get('/nilai', $halaman('Nilai', 'M3'));
+    Route::get('/kelas-saya', [KelasSayaController::class, 'index']);
+
+    Route::get('/absensi', [AbsensiController::class, 'index']);
+    Route::post('/absensi', [AbsensiController::class, 'store']);
+    Route::get('/absensi/tersimpan', [AbsensiController::class, 'tersimpan']);
+
+    Route::get('/nilai', [NilaiController::class, 'index']);
+    Route::post('/nilai', [NilaiController::class, 'store']);
+
     Route::get('/kalender', $halaman('Kalender', 'M6'));
     Route::get('/profil', $profil);
 });

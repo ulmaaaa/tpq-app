@@ -10,13 +10,14 @@ class DatabaseSeeder extends Seeder
     {
         // Urutan penting: tabel yang dirujuk foreign key harus terisi lebih dulu.
         $this->call([
-            PenggunaSeeder::class,   // users + guru
-            KelasSeeder::class,      // kelas (butuh guru)
-            MuridSeeder::class,      // wali_murid + murid (butuh kelas)
+            PenggunaSeeder::class,       // users + guru
+            KelasSeeder::class,          // kelas (butuh guru)
+            MuridSeeder::class,          // wali_murid + murid (butuh kelas)
             MateriSeeder::class,
-            KeuanganSeeder::class,   // kategori_transaksi + transaksi_keuangan (butuh admin)
+            KeuanganSeeder::class,       // kategori_transaksi + transaksi_keuangan (butuh admin)
             ProdukSeeder::class,
-            KegiatanSeeder::class,   // butuh admin
+            KegiatanSeeder::class,       // butuh admin
+            AbsensiNilaiSeeder::class,   // butuh murid, kelas, guru, materi
         ]);
     }
 }
