@@ -1,12 +1,49 @@
 <script setup>
-import { ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { Head, useForm } from '@inertiajs/vue3';
 import { CircleAlert, Eye, EyeOff } from 'lucide-vue-next';
 
 const form = useForm({ email: '', password: '', ingat: false });
 const tampilSandi = ref(false);
 
-const masuk = () => form.post('/login', { onFinish: () => form.reset('password') });
+// Hitung mundur saat terlalu banyak percobaan masuk.
+const sisa = ref(0);
+let pewaktu = null;
+
+const berhenti = () => {
+    clearInterval(pewaktu);
+    pewaktu = null;
+};
+
+const mulaiHitungMundur = (detik) => {
+    berhenti();
+    // Berpatokan pada jam, bukan jumlah ketukan, agar tetap akurat bila tab sempat tertahan.
+    const selesaiPada = Date.now() + detik * 1000;
+    const perbarui = () => {
+        sisa.value = Math.max(0, Math.ceil((selesaiPada - Date.now()) / 1000));
+        if (sisa.value === 0) {
+            berhenti();
+            form.clearErrors();
+        }
+    };
+    perbarui();
+    pewaktu = setInterval(perbarui, 250);
+};
+
+const terkunci = computed(() => sisa.value > 0);
+
+const masuk = () => {
+    if (terkunci.value) return;
+
+    form.post('/login', {
+        onError: (galat) => {
+            if (galat.tunggu) mulaiHitungMundur(Number(galat.tunggu));
+        },
+        onFinish: () => form.reset('password'),
+    });
+};
+
+onBeforeUnmount(berhenti);
 </script>
 
 <template>
@@ -17,7 +54,15 @@ const masuk = () => form.post('/login', { onFinish: () => form.reset('password')
             <h1 class="text-2xl font-bold text-slate-900">Manajemen TPQ</h1>
             <p class="mt-1 text-base text-slate-600">Masuk dengan email dan kata sandi Anda.</p>
 
-            <div v-if="form.errors.email || form.errors.password" role="alert" class="mt-5 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-base text-red-900 ring-1 ring-red-200">
+            <div v-if="terkunci" role="alert" class="mt-5 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-base text-red-900 ring-1 ring-red-200">
+                <CircleAlert class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+                <p>
+                    Terlalu banyak percobaan masuk. Tombol Masuk aktif lagi dalam
+                    <span class="font-bold tabular-nums" aria-hidden="true">{{ sisa }} detik</span><span class="sr-only">beberapa detik</span>.
+                </p>
+            </div>
+
+            <div v-else-if="form.errors.email || form.errors.password" role="alert" class="mt-5 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-base text-red-900 ring-1 ring-red-200">
                 <CircleAlert class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
                 <div class="space-y-1">
                     <p v-if="form.errors.email">{{ form.errors.email }}</p>
@@ -68,9 +113,9 @@ const masuk = () => form.post('/login', { onFinish: () => form.reset('password')
                 <button
                     type="submit"
                     class="h-12 w-full rounded-lg bg-aksen-gelap text-base font-semibold text-white hover:bg-aksen disabled:opacity-60"
-                    :disabled="form.processing"
+                    :disabled="form.processing || terkunci"
                 >
-                    {{ form.processing ? 'Memproses…' : 'Masuk' }}
+                    {{ terkunci ? `Coba lagi dalam ${sisa} detik` : form.processing ? 'Memproses…' : 'Masuk' }}
                 </button>
             </form>
         </div>

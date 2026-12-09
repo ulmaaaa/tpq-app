@@ -32,10 +32,9 @@ class AuthController extends Controller
         $kunci = Str::lower($data['email']) . '|' . $request->ip();
 
         if (RateLimiter::tooManyAttempts($kunci, 5)) {
-            $detik = RateLimiter::availableIn($kunci);
-
+            // Hanya mengirim sisa detik; kalimat dan hitung mundurnya dibuat di Login.vue.
             return back()->withErrors([
-                'email' => "Terlalu banyak percobaan masuk. Tunggu {$detik} detik, lalu coba lagi.",
+                'tunggu' => (string) RateLimiter::availableIn($kunci),
             ])->onlyInput('email');
         }
 
