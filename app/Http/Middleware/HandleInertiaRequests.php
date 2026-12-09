@@ -7,37 +7,33 @@ use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
-    /**
-     * The root template that's loaded on the first page visit.
-     *
-     * @see https://inertiajs.com/server-side-setup#root-template
-     *
-     * @var string
-     */
+    /** Berkas Blade utama yang dimuat pada kunjungan pertama. */
     protected $rootView = 'app';
 
-    /**
-     * Determines the current asset version.
-     *
-     * @see https://inertiajs.com/asset-versioning
-     */
     public function version(Request $request): ?string
     {
         return parent::version($request);
     }
 
-    /**
-     * Define the props that are shared by default.
-     *
-     * @see https://inertiajs.com/shared-data
-     *
-     * @return array<string, mixed>
-     */
+    /** Data yang otomatis tersedia di semua halaman Vue (usePage().props). */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
-            //
+            'auth' => [
+                'user' => $user ? [
+                    'id' => $user->id,
+                    'nama' => $user->nama,
+                    'email' => $user->email,
+                    'role' => $user->role,
+                ] : null,
+            ],
+            'flash' => [
+                'sukses' => $request->hasSession() ? $request->session()->get('sukses') : null,
+                'galat' => $request->hasSession() ? $request->session()->get('galat') : null,
+            ],
         ];
     }
 }

@@ -1,12 +1,37 @@
 @import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source "../**/*.blade.php";
-@source "../**/*.js";
-@source "../**/*.vue";
+@source '../**/*.blade.php';
+@source '../**/*.vue';
+@source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Warna aksen mengikuti peran. Komponen cukup memakai bg-aksen, text-aksen-gelap, dst. */
+@theme inline {
+    --color-aksen: var(--aksen);
+    --color-aksen-gelap: var(--aksen-gelap);
+    --color-aksen-lembut: var(--aksen-lembut);
+}
+
+/* Admin (bawaan): ungu */
+:root {
+    --aksen: #7C3AED;
+    --aksen-gelap: #6D28D9;
+    --aksen-lembut: #F5F3FF;
+}
+
+/* Guru: oranye/terakota */
+[data-peran='guru'] {
+    --aksen: #C2410C;
+    --aksen-gelap: #9A3412;
+    --aksen-lembut: #FFF7ED;
+}
+
+/* Kepala TPQ: hijau */
+[data-peran='kepala'] {
+    --aksen: #059669;
+    --aksen-gelap: #047857;
+    --aksen-lembut: #ECFDF5;
 }
