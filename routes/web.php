@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\GuruController;
+use App\Http\Controllers\Admin\KelasController;
 use App\Http\Controllers\Admin\MuridController;
 use App\Http\Controllers\Admin\WaliMuridController;
 use App\Http\Controllers\AuthController;
@@ -25,7 +27,7 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-// Pembuat halaman sementara: menampilkan judul dan tahap (M4b, M5, ...) saat modul akan dibangun.
+// Pembuat halaman sementara: menampilkan judul dan tahap (M5, M6, ...) saat modul akan dibangun.
 $halaman = fn (string $judul, string $modul) => fn () => Inertia::render('Halaman', [
     'judul' => $judul,
     'modul' => $modul,
@@ -41,7 +43,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () us
     Route::get('/murid', [MuridController::class, 'index']);
     Route::get('/murid/tambah', [MuridController::class, 'create']);
     Route::post('/murid', [MuridController::class, 'store']);
-    Route::get('/murid/{murid}', [MuridController::class, 'show']);   // detail (hanya baca)
+    Route::get('/murid/{murid}', [MuridController::class, 'show']);
     Route::get('/murid/{murid}/ubah', [MuridController::class, 'edit']);
     Route::put('/murid/{murid}', [MuridController::class, 'update']);
     Route::delete('/murid/{murid}', [MuridController::class, 'destroy']);
@@ -50,12 +52,29 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () us
     Route::get('/wali-murid', [WaliMuridController::class, 'index']);
     Route::get('/wali-murid/tambah', [WaliMuridController::class, 'create']);
     Route::post('/wali-murid', [WaliMuridController::class, 'store']);
-    Route::get('/wali-murid/{wali}', [WaliMuridController::class, 'show']);   // detail (hanya baca)
+    Route::get('/wali-murid/{wali}', [WaliMuridController::class, 'show']);
     Route::get('/wali-murid/{wali}/ubah', [WaliMuridController::class, 'edit']);
     Route::put('/wali-murid/{wali}', [WaliMuridController::class, 'update']);
     Route::delete('/wali-murid/{wali}', [WaliMuridController::class, 'destroy']);
 
-    Route::get('/guru', $halaman('Data guru', 'M4b'));
+    // Data master: kelas (tab "Kelas" pada halaman Guru). Didaftarkan SEBELUM /guru/{guru}.
+    Route::get('/guru/kelas', [KelasController::class, 'index']);
+    Route::get('/guru/kelas/tambah', [KelasController::class, 'create']);
+    Route::post('/guru/kelas', [KelasController::class, 'store']);
+    Route::get('/guru/kelas/{kelas}', [KelasController::class, 'show'])->whereNumber('kelas');
+    Route::get('/guru/kelas/{kelas}/ubah', [KelasController::class, 'edit'])->whereNumber('kelas');
+    Route::put('/guru/kelas/{kelas}', [KelasController::class, 'update'])->whereNumber('kelas');
+    Route::delete('/guru/kelas/{kelas}', [KelasController::class, 'destroy'])->whereNumber('kelas');
+
+    // Data master: guru (tab "Guru")
+    Route::get('/guru', [GuruController::class, 'index']);
+    Route::get('/guru/tambah', [GuruController::class, 'create']);
+    Route::post('/guru', [GuruController::class, 'store']);
+    Route::get('/guru/{guru}', [GuruController::class, 'show'])->whereNumber('guru');
+    Route::get('/guru/{guru}/ubah', [GuruController::class, 'edit'])->whereNumber('guru');
+    Route::put('/guru/{guru}', [GuruController::class, 'update'])->whereNumber('guru');
+    Route::delete('/guru/{guru}', [GuruController::class, 'destroy'])->whereNumber('guru');
+
     Route::get('/keuangan', $halaman('Keuangan', 'M5'));
     Route::get('/penjualan', $halaman('Penjualan', 'M5'));
     Route::get('/broadcast', $halaman('Broadcast', 'M6'));

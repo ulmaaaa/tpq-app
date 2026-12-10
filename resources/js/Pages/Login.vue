@@ -1,9 +1,12 @@
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue';
-import { Head, useForm } from '@inertiajs/vue3';
+import { Head, useForm, usePage } from '@inertiajs/vue3';
 import { CircleAlert, Eye, EyeOff } from 'lucide-vue-next';
 
 const form = useForm({ email: '', password: '', ingat: false });
+const page = usePage();
+// Pesan dari server, misalnya saat akun dinonaktifkan ketika masih masuk.
+const pesanServer = computed(() => page.props.flash?.galat);
 const tampilSandi = ref(false);
 
 // Hitung mundur saat terlalu banyak percobaan masuk.
@@ -60,6 +63,11 @@ onBeforeUnmount(berhenti);
                     Terlalu banyak percobaan masuk. Tombol Masuk aktif lagi dalam
                     <span class="font-bold tabular-nums" aria-hidden="true">{{ sisa }} detik</span><span class="sr-only">beberapa detik</span>.
                 </p>
+            </div>
+
+            <div v-else-if="pesanServer && !form.errors.email && !form.errors.password" role="alert" class="mt-5 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-base text-red-900 ring-1 ring-red-200">
+                <CircleAlert class="mt-0.5 size-5 shrink-0" aria-hidden="true" />
+                <p>{{ pesanServer }}</p>
             </div>
 
             <div v-else-if="form.errors.email || form.errors.password" role="alert" class="mt-5 flex items-start gap-2 rounded-lg bg-red-50 p-3 text-base text-red-900 ring-1 ring-red-200">
