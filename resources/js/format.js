@@ -6,7 +6,10 @@ const keTanggal = (teks) => {
 };
 
 const panjang = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const lengkap = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 const pendek = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short' });
 
 export const tanggalPanjang = (teks) => panjang.format(keTanggal(teks));
+// Tanpa nama hari: untuk tanggal lahir, tanggal masuk, dan riwayat.
+export const tanggalLengkap = (teks) => lengkap.format(keTanggal(teks));
 export const tanggalPendek = (teks) => pendek.format(keTanggal(teks));
