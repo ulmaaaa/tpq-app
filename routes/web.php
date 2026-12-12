@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\GuruController;
+use App\Http\Controllers\Admin\KategoriTransaksiController;
 use App\Http\Controllers\Admin\KelasController;
+use App\Http\Controllers\Admin\KeuanganController;
 use App\Http\Controllers\Admin\MuridController;
 use App\Http\Controllers\Admin\WaliMuridController;
 use App\Http\Controllers\AuthController;
@@ -75,7 +77,19 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () us
     Route::put('/guru/{guru}', [GuruController::class, 'update'])->whereNumber('guru');
     Route::delete('/guru/{guru}', [GuruController::class, 'destroy'])->whereNumber('guru');
 
-    Route::get('/keuangan', $halaman('Keuangan', 'M5'));
+    // Keuangan
+    Route::get('/keuangan', [KeuanganController::class, 'index']);
+    Route::get('/keuangan/transaksi/tambah', [KeuanganController::class, 'create']);
+    Route::post('/keuangan/transaksi', [KeuanganController::class, 'store']);
+    Route::get('/keuangan/transaksi/{transaksi}/ubah', [KeuanganController::class, 'edit'])->whereNumber('transaksi');
+    Route::put('/keuangan/transaksi/{transaksi}', [KeuanganController::class, 'update'])->whereNumber('transaksi');
+    Route::delete('/keuangan/transaksi/{transaksi}', [KeuanganController::class, 'destroy'])->whereNumber('transaksi');
+
+    Route::get('/keuangan/kategori', [KategoriTransaksiController::class, 'index']);
+    Route::post('/keuangan/kategori', [KategoriTransaksiController::class, 'store']);
+    Route::put('/keuangan/kategori/{kategori}', [KategoriTransaksiController::class, 'update'])->whereNumber('kategori');
+    Route::delete('/keuangan/kategori/{kategori}', [KategoriTransaksiController::class, 'destroy'])->whereNumber('kategori');
+
     Route::get('/penjualan', $halaman('Penjualan', 'M5'));
     Route::get('/broadcast', $halaman('Broadcast', 'M6'));
     Route::get('/kalender', $halaman('Kalender', 'M6'));

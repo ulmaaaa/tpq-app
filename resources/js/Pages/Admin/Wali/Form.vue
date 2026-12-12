@@ -1,8 +1,8 @@
 <script setup>
 import { computed } from 'vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import FormField from '../../../Components/FormField.vue';
-import { kelasInput, kelasTombolTepi, kelasTombolUtama } from '../../../ui';
+import { kelasInput, kelasTombolTepi, kelasTombolUtama, tautanDari } from '../../../ui';
 
 const props = defineProps({
     judul: String,
@@ -10,6 +10,7 @@ const props = defineProps({
     anak: Array,
 });
 
+const page = usePage();
 const ubah = computed(() => !!props.wali);
 const w = props.wali;
 
@@ -82,7 +83,7 @@ const adaGalat = computed(() => Object.keys(form.errors).length > 0);
             <ul v-else class="mt-2 divide-y divide-slate-200">
                 <li v-for="a in anak" :key="a.id" class="flex items-center justify-between gap-3 py-2">
                     <span class="text-base text-slate-900">{{ a.nama }} <span class="text-slate-600">(NIS {{ a.nis }})</span></span>
-                    <Link :href="`/admin/murid/${a.id}`" class="inline-flex min-h-11 items-center text-base font-semibold text-aksen-gelap underline">Lihat detail murid</Link>
+                    <Link :href="tautanDari(`/admin/murid/${a.id}`, page.url)" class="inline-flex min-h-11 items-center text-base font-semibold text-aksen-gelap underline">Lihat detail murid</Link>
                 </li>
             </ul>
         </section>

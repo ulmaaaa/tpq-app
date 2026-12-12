@@ -1,14 +1,17 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import { Pencil } from 'lucide-vue-next';
 import StatusMurid from '../../../Components/StatusMurid.vue';
-import { kelasTombolTepi, kelasTombolUtama, labelHubungan } from '../../../ui';
+import TombolKembali from '../../../Components/TombolKembali.vue';
+import { kelasTombolUtama, labelHubungan, tautanDari } from '../../../ui';
 
 defineProps({
     judul: String,
     wali: Object,
     anak: Array,
 });
+
+const page = usePage();
 </script>
 
 <template>
@@ -21,7 +24,7 @@ defineProps({
                 <p class="mt-1 text-base text-slate-700">{{ labelHubungan[wali.hubungan] }} · WhatsApp {{ wali.no_wa }}</p>
             </div>
             <div class="flex flex-wrap gap-3">
-                <Link href="/admin/wali-murid" :class="kelasTombolTepi">Kembali ke daftar</Link>
+                <TombolKembali fallback="/admin/wali-murid" />
                 <Link :href="`/admin/wali-murid/${wali.id}/ubah`" :class="kelasTombolUtama">
                     <Pencil class="size-5" aria-hidden="true" /> Ubah data
                 </Link>
@@ -48,7 +51,7 @@ defineProps({
             <ul v-else class="divide-y divide-slate-200">
                 <li v-for="a in anak" :key="a.id" class="flex flex-wrap items-center justify-between gap-3 py-3">
                     <div>
-                        <Link :href="`/admin/murid/${a.id}`" class="text-base font-semibold text-slate-900 hover:text-aksen-gelap hover:underline">{{ a.nama }}</Link>
+                        <Link :href="tautanDari(`/admin/murid/${a.id}`, page.url)" class="text-base font-semibold text-slate-900 hover:text-aksen-gelap hover:underline">{{ a.nama }}</Link>
                         <p class="text-base text-slate-600">NIS {{ a.nis }} · {{ a.kelas ?? 'Belum ada kelas' }}</p>
                     </div>
                     <StatusMurid :status="a.status" />

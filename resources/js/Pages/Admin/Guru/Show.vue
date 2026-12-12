@@ -1,13 +1,16 @@
 <script setup>
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 import { CircleCheck, CircleMinus, Pencil } from 'lucide-vue-next';
 import StatusMurid from '../../../Components/StatusMurid.vue';
-import { kelasTombolTepi, kelasTombolUtama } from '../../../ui';
+import TombolKembali from '../../../Components/TombolKembali.vue';
+import { kelasTombolUtama, tautanDari } from '../../../ui';
 
 defineProps({
     judul: String,
     guru: Object,
 });
+
+const page = usePage();
 </script>
 
 <template>
@@ -20,7 +23,7 @@ defineProps({
                 <div class="mt-2"><StatusMurid :status="guru.status" /></div>
             </div>
             <div class="flex flex-wrap gap-3">
-                <Link href="/admin/guru" :class="kelasTombolTepi">Kembali ke daftar</Link>
+                <TombolKembali fallback="/admin/guru" />
                 <Link :href="`/admin/guru/${guru.id}/ubah`" :class="kelasTombolUtama">
                     <Pencil class="size-5" aria-hidden="true" /> Ubah data
                 </Link>
@@ -72,7 +75,7 @@ defineProps({
                 <ul v-else class="divide-y divide-slate-200">
                     <li v-for="k in guru.kelas" :key="k.id" class="flex flex-wrap items-center justify-between gap-3 py-3">
                         <div>
-                            <Link :href="`/admin/guru/kelas/${k.id}`" class="text-base font-semibold text-slate-900 hover:text-aksen-gelap hover:underline">{{ k.nama_kelas }}</Link>
+                            <Link :href="tautanDari(`/admin/guru/kelas/${k.id}`, page.url)" class="text-base font-semibold text-slate-900 hover:text-aksen-gelap hover:underline">{{ k.nama_kelas }}</Link>
                             <p class="text-base text-slate-600">Tahun ajaran {{ k.tahun_ajaran }} · {{ k.murid_aktif }} murid aktif</p>
                         </div>
                     </li>

@@ -2,8 +2,9 @@
 import { Head, Link } from '@inertiajs/vue3';
 import { CircleAlert, CircleCheck, CircleX, FileText, Pencil, Thermometer } from 'lucide-vue-next';
 import StatusMurid from '../../../Components/StatusMurid.vue';
+import TombolKembali from '../../../Components/TombolKembali.vue';
 import { tanggalLengkap } from '../../../format';
-import { kelasTombolTepi, kelasTombolUtama, labelHubungan } from '../../../ui';
+import { kelasTombolUtama, labelHubungan } from '../../../ui';
 
 defineProps({
     judul: String,
@@ -26,7 +27,7 @@ const labelJenis = { harian: 'Harian', ujian: 'Ujian', hafalan: 'Hafalan' };
                 <div class="mt-2"><StatusMurid :status="murid.status" /></div>
             </div>
             <div class="flex flex-wrap gap-3">
-                <Link href="/admin/murid" :class="kelasTombolTepi">Kembali ke daftar</Link>
+                <TombolKembali fallback="/admin/murid" />
                 <Link :href="`/admin/murid/${murid.id}/ubah`" :class="kelasTombolUtama">
                     <Pencil class="size-5" aria-hidden="true" /> Ubah data
                 </Link>
