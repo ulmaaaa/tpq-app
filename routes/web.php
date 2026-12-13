@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\BroadcastController;
 use App\Http\Controllers\Admin\GuruController;
 use App\Http\Controllers\Admin\KategoriTransaksiController;
+use App\Http\Controllers\Admin\KegiatanController;
 use App\Http\Controllers\Admin\KelasController;
 use App\Http\Controllers\Admin\KeuanganController;
 use App\Http\Controllers\Admin\MuridController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Admin\PenjualanController;
 use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\WaliMuridController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\KalenderController;
 use App\Http\Controllers\Guru\AbsensiController;
 use App\Http\Controllers\Guru\KelasSayaController;
 use App\Http\Controllers\Guru\NilaiController;
@@ -115,7 +117,14 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () us
     Route::delete('/broadcast/{pengumuman}', [BroadcastController::class, 'destroy'])->whereNumber('pengumuman');
     Route::post('/broadcast/{pengumuman}/wali/{wali}/kirim', [BroadcastController::class, 'kirim'])->whereNumber(['pengumuman', 'wali']);
     Route::post('/broadcast/{pengumuman}/selesai', [BroadcastController::class, 'selesai'])->whereNumber('pengumuman');
-    Route::get('/kalender', $halaman('Kalender', 'M6'));
+    // Kalender kegiatan: admin mengelola. Rute tetap (/tambah) didaftarkan SEBELUM rute berangka.
+    Route::get('/kalender', [KalenderController::class, 'index']);
+    Route::get('/kalender/kegiatan/tambah', [KegiatanController::class, 'create']);
+    Route::post('/kalender/kegiatan', [KegiatanController::class, 'store']);
+    Route::get('/kalender/kegiatan/{kegiatan}/ubah', [KegiatanController::class, 'edit'])->whereNumber('kegiatan');
+    Route::put('/kalender/kegiatan/{kegiatan}', [KegiatanController::class, 'update'])->whereNumber('kegiatan');
+    Route::delete('/kalender/kegiatan/{kegiatan}', [KegiatanController::class, 'destroy'])->whereNumber('kegiatan');
+
     Route::get('/profil', $profil);
 });
 
@@ -130,7 +139,7 @@ Route::middleware(['auth', 'role:guru'])->prefix('guru')->group(function () use 
     Route::get('/nilai', [NilaiController::class, 'index']);
     Route::post('/nilai', [NilaiController::class, 'store']);
 
-    Route::get('/kalender', $halaman('Kalender', 'M6'));
+    Route::get('/kalender', [KalenderController::class, 'index']);   // hanya lihat
     Route::get('/profil', $profil);
 });
 
@@ -138,6 +147,6 @@ Route::middleware(['auth', 'role:guru'])->prefix('guru')->group(function () use 
 Route::middleware(['auth', 'role:kepala'])->prefix('kepala')->group(function () use ($halaman, $profil) {
     Route::get('/dashboard', $halaman('Dashboard', 'M6'));
     Route::get('/laporan', $halaman('Laporan', 'M7'));
-    Route::get('/kalender', $halaman('Kalender', 'M6'));
+    Route::get('/kalender', [KalenderController::class, 'index']);   // hanya lihat
     Route::get('/profil', $profil);
 });

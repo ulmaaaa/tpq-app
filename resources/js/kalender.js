@@ -1,0 +1,63 @@
+// Logika kalender murni (tanpa tampilan), memakai UTC agar hasil tidak bergantung zona waktu perangkat.
+// Pekan dimulai hari Senin (kebiasaan di Indonesia).
+
+const dua = (n) => String(n).padStart(2, '0');
+
+/** "2026-12" -> { tahun: 2026, bulan: 12 } */
+export const pecahBulan = (kunci) => {
+    const [tahun, bulan] = String(kunci).split('-').map(Number);
+
+    return { tahun, bulan };
+};
+
+export const kunciBulan = (tahun, bulan) => `${tahun}-${dua(bulan)}`;
+
+export const kunciTanggal = (tahun, bulan, hari) => `${tahun}-${dua(bulan)}-${dua(hari)}`;
+
+/** Jumlah hari pada bulan (bulan 1-12). */
+export const hariDalamBulan = (tahun, bulan) => new Date(Date.UTC(tahun, bulan, 0)).getUTCDate();
+
+/** Urutan hari pertama bulan: Senin = 0 ... Minggu = 6. */
+export const hariPertama = (tahun, bulan) => (new Date(Date.UTC(tahun, bulan - 1, 1)).getUTCDay() + 6) % 7;
+
+/** Geser bulan: ("2026-12", +1) -> "2027-01"; ("2026-01", -1) -> "2025-12". */
+export const geserBulan = (kunci, selisih) => {
+    const { tahun, bulan } = pecahBulan(kunci);
+    const t = new Date(Date.UTC(tahun, bulan - 1 + selisih, 1));
+
+    return kunciBulan(t.getUTCFullYear(), t.getUTCMonth() + 1);
+};
+
+/**
+ * Kisi bulan: daftar pekan, tiap pekan 7 sel [Senin..Minggu].
+ * Sel di luar bulan bernilai null. Jumlah pekan secukupnya (4-6).
+ */
+export const susunBulan = (kunci) => {
+    const { tahun, bulan } = pecahBulan(kunci);
+    const awal = hariPertama(tahun, bulan);
+    const jumlah = hariDalamBulan(tahun, bulan);
+    const sel = [...Array(awal).fill(null)];
+
+    for (let h = 1; h <= jumlah; h++) sel.push({ hari: h, tanggal: kunciTanggal(tahun, bulan, h) });
+    while (sel.length % 7 !== 0) sel.push(null);
+
+    const pekan = [];
+    for (let i = 0; i < sel.length; i += 7) pekan.push(sel.slice(i, i + 7));
+
+    return pekan;
+};
+
+/** Kegiatan yang berlangsung pada tanggal tertentu (mulai <= tanggal <= selesai; tanpa selesai = satu hari). */
+export const kegiatanPadaHari = (daftar, tanggal) =>
+    daftar.filter((k) => k.tanggal_mulai <= tanggal && tanggal <= (k.tanggal_selesai ?? k.tanggal_mulai));
+
+const namaBulanFmt = new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' });
+
+/** "2026-12" -> "Desember 2026" */
+export const namaBulan = (kunci) => {
+    const { tahun, bulan } = pecahBulan(kunci);
+
+    return namaBulanFmt.format(new Date(tahun, bulan - 1, 1));
+};
+
+export const NAMA_HARI = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
