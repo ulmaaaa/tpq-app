@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             ProdukSeeder::class,
             PenjualanSeeder::class,      // butuh produk dan admin; mengurangi stok sesuai penjualan
             KegiatanSeeder::class,       // butuh admin
+            PengumumanSeeder::class,     // butuh admin, kelas, murid, wali
             AbsensiNilaiSeeder::class,   // butuh murid, kelas, guru, materi
         ]);
     }

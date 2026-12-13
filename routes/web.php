@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\BroadcastController;
 use App\Http\Controllers\Admin\GuruController;
 use App\Http\Controllers\Admin\KategoriTransaksiController;
 use App\Http\Controllers\Admin\KelasController;
@@ -104,7 +105,16 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () us
 
     Route::get('/penjualan/{penjualan}', [PenjualanController::class, 'show'])->whereNumber('penjualan');
     Route::delete('/penjualan/{penjualan}', [PenjualanController::class, 'destroy'])->whereNumber('penjualan');
-    Route::get('/broadcast', $halaman('Broadcast', 'M6'));
+    // Broadcast ke wali (tautan WhatsApp)
+    Route::get('/broadcast', [BroadcastController::class, 'index']);
+    Route::get('/broadcast/buat', [BroadcastController::class, 'create']);
+    Route::post('/broadcast', [BroadcastController::class, 'store']);
+    Route::get('/broadcast/{pengumuman}', [BroadcastController::class, 'show'])->whereNumber('pengumuman');
+    Route::get('/broadcast/{pengumuman}/ubah', [BroadcastController::class, 'edit'])->whereNumber('pengumuman');
+    Route::put('/broadcast/{pengumuman}', [BroadcastController::class, 'update'])->whereNumber('pengumuman');
+    Route::delete('/broadcast/{pengumuman}', [BroadcastController::class, 'destroy'])->whereNumber('pengumuman');
+    Route::post('/broadcast/{pengumuman}/wali/{wali}/kirim', [BroadcastController::class, 'kirim'])->whereNumber(['pengumuman', 'wali']);
+    Route::post('/broadcast/{pengumuman}/selesai', [BroadcastController::class, 'selesai'])->whereNumber('pengumuman');
     Route::get('/kalender', $halaman('Kalender', 'M6'));
     Route::get('/profil', $profil);
 });
