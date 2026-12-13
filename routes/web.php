@@ -5,6 +5,8 @@ use App\Http\Controllers\Admin\KategoriTransaksiController;
 use App\Http\Controllers\Admin\KelasController;
 use App\Http\Controllers\Admin\KeuanganController;
 use App\Http\Controllers\Admin\MuridController;
+use App\Http\Controllers\Admin\PenjualanController;
+use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\WaliMuridController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Guru\AbsensiController;
@@ -90,7 +92,18 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () us
     Route::put('/keuangan/kategori/{kategori}', [KategoriTransaksiController::class, 'update'])->whereNumber('kategori');
     Route::delete('/keuangan/kategori/{kategori}', [KategoriTransaksiController::class, 'destroy'])->whereNumber('kategori');
 
-    Route::get('/penjualan', $halaman('Penjualan', 'M5'));
+    // Penjualan. Rute tetap (/catat, /produk) didaftarkan SEBELUM rute berangka (/{penjualan}).
+    Route::get('/penjualan', [PenjualanController::class, 'index']);
+    Route::get('/penjualan/catat', [PenjualanController::class, 'create']);
+    Route::post('/penjualan', [PenjualanController::class, 'store']);
+
+    Route::get('/penjualan/produk', [ProdukController::class, 'index']);
+    Route::post('/penjualan/produk', [ProdukController::class, 'store']);
+    Route::put('/penjualan/produk/{produk}', [ProdukController::class, 'update'])->whereNumber('produk');
+    Route::delete('/penjualan/produk/{produk}', [ProdukController::class, 'destroy'])->whereNumber('produk');
+
+    Route::get('/penjualan/{penjualan}', [PenjualanController::class, 'show'])->whereNumber('penjualan');
+    Route::delete('/penjualan/{penjualan}', [PenjualanController::class, 'destroy'])->whereNumber('penjualan');
     Route::get('/broadcast', $halaman('Broadcast', 'M6'));
     Route::get('/kalender', $halaman('Kalender', 'M6'));
     Route::get('/profil', $profil);

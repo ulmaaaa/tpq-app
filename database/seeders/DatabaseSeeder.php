@@ -16,6 +16,7 @@ class DatabaseSeeder extends Seeder
             MateriSeeder::class,
             KeuanganSeeder::class,       // kategori_transaksi + transaksi_keuangan (butuh admin)
             ProdukSeeder::class,
+            PenjualanSeeder::class,      // butuh produk dan admin; mengurangi stok sesuai penjualan
             KegiatanSeeder::class,       // butuh admin
             AbsensiNilaiSeeder::class,   // butuh murid, kelas, guru, materi
         ]);
