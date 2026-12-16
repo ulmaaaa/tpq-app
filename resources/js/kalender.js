@@ -61,3 +61,32 @@ export const namaBulan = (kunci) => {
 };
 
 export const NAMA_HARI = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+
+const bulanSingkatFmt = new Intl.DateTimeFormat('id-ID', { month: 'short', year: '2-digit' });
+
+/** "2026-12" -> "Des 26" (untuk label grafik). */
+export const namaBulanSingkat = (kunci) => {
+    const { tahun, bulan } = pecahBulan(kunci);
+
+    return bulanSingkatFmt.format(new Date(tahun, bulan - 1, 1)).replace(/\.$/, '');
+};
+
+const hitungHari = (tanggal) => {
+    const [t, b, h] = String(tanggal).split('-').map(Number);
+
+    return Date.UTC(t, b - 1, h) / 86400000;
+};
+
+/** Selisih hari kalender: selisihHari('2026-12-13', '2026-12-20') = 7 (negatif bila sudah lewat). */
+export const selisihHari = (dari, ke) => hitungHari(ke) - hitungHari(dari);
+
+/** Keterangan jarak sebuah kegiatan dari hari ini: "Hari ini", "Besok", "7 hari lagi", "Sedang berlangsung". */
+export const statusAgenda = (k, hariIni) => {
+    const mulai = selisihHari(hariIni, k.tanggal_mulai);
+
+    if (mulai > 1) return `${mulai} hari lagi`;
+    if (mulai === 1) return 'Besok';
+    if (mulai === 0) return 'Hari ini';
+
+    return 'Sedang berlangsung';
+};

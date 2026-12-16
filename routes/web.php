@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\PenjualanController;
 use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\WaliMuridController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KalenderController;
 use App\Http\Controllers\Guru\AbsensiController;
 use App\Http\Controllers\Guru\KelasSayaController;
@@ -44,7 +45,7 @@ $profil = fn () => Inertia::render('Profil', ['judul' => 'Profil']);
 
 // ADMIN
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () use ($halaman, $profil) {
-    Route::get('/dashboard', $halaman('Dashboard', 'M6'));
+    Route::get('/dashboard', [DashboardController::class, 'index']);
 
     // Data master: murid
     Route::get('/murid', [MuridController::class, 'index']);
@@ -145,7 +146,7 @@ Route::middleware(['auth', 'role:guru'])->prefix('guru')->group(function () use 
 
 // KEPALA TPQ
 Route::middleware(['auth', 'role:kepala'])->prefix('kepala')->group(function () use ($halaman, $profil) {
-    Route::get('/dashboard', $halaman('Dashboard', 'M6'));
+    Route::get('/dashboard', [DashboardController::class, 'index']);
     Route::get('/laporan', $halaman('Laporan', 'M7'));
     Route::get('/kalender', [KalenderController::class, 'index']);   // hanya lihat
     Route::get('/profil', $profil);
