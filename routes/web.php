@@ -16,6 +16,7 @@ use App\Http\Controllers\KalenderController;
 use App\Http\Controllers\Guru\AbsensiController;
 use App\Http\Controllers\Guru\KelasSayaController;
 use App\Http\Controllers\Guru\NilaiController;
+use App\Http\Controllers\Kepala\LaporanController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -147,7 +148,10 @@ Route::middleware(['auth', 'role:guru'])->prefix('guru')->group(function () use 
 // KEPALA TPQ
 Route::middleware(['auth', 'role:kepala'])->prefix('kepala')->group(function () use ($halaman, $profil) {
     Route::get('/dashboard', [DashboardController::class, 'index']);
-    Route::get('/laporan', $halaman('Laporan', 'M7'));
+    Route::get('/laporan', [LaporanController::class, 'keuangan']);
+    Route::get('/laporan/penjualan', [LaporanController::class, 'penjualan']);
+    Route::get('/laporan/absensi', [LaporanController::class, 'absensi']);
+    Route::get('/laporan/nilai', [LaporanController::class, 'nilai']);
     Route::get('/kalender', [KalenderController::class, 'index']);   // hanya lihat
     Route::get('/profil', $profil);
 });
