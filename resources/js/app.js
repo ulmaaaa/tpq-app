@@ -9,9 +9,10 @@ const tanpaLayout = ['Login', 'Galat'];
 
 createInertiaApp({
     title: (judul) => (judul ? `${judul} · Manajemen TPQ` : 'Manajemen TPQ'),
-    resolve: (name) => {
-        const pages = import.meta.glob('./Pages/**/*.vue', { eager: true });
-        const page = pages[`./Pages/${name}.vue`];
+    // Tiap halaman diunduh hanya saat dibuka, supaya muatan awal kecil.
+    resolve: async (name) => {
+        const pages = import.meta.glob('./Pages/**/*.vue');
+        const page = await pages[`./Pages/${name}.vue`]();
         page.default.layout ??= tanpaLayout.includes(name) ? undefined : AppLayout;
         return page;
     },
