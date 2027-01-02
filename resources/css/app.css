@@ -35,3 +35,14 @@
     --aksen-gelap: #047857;
     --aksen-lembut: #ECFDF5;
 }
+
+/* Kursor tangan untuk semua yang bisa ditekan (Tailwind 4 tidak memasangnya pada tombol). */
+@layer base {
+    button:not(:disabled),
+    [role='button'],
+    select,
+    summary,
+    input[type='date'] {
+        cursor: pointer;
+    }
+}

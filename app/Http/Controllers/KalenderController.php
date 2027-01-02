@@ -36,6 +36,9 @@ class KalenderController extends Controller
             ->map(fn ($k) => [
                 'id' => $k->id,
                 'judul' => $k->judul,
+                'jenis' => $k->jenis,
+                'jam_mulai' => $k->jam_mulai ? substr($k->jam_mulai, 0, 5) : null,
+                'jam_selesai' => $k->jam_selesai ? substr($k->jam_selesai, 0, 5) : null,
                 'deskripsi' => $k->deskripsi,
                 'lokasi' => $k->lokasi,
                 'tanggal_mulai' => $k->tanggal_mulai->format('Y-m-d'),

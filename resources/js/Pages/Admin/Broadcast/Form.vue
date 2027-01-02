@@ -1,10 +1,10 @@
 <script setup>
 import { computed } from 'vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import FormField from '../../../Components/FormField.vue';
 import PratinjauWa from '../../../Components/PratinjauWa.vue';
 import { susunPesan } from '../../../broadcast';
-import { kelasInput, kelasTombolTepi, kelasTombolUtama } from '../../../ui';
+import { bacaDari, kelasInput, kelasTombolTepi, kelasTombolUtama } from '../../../ui';
 
 const props = defineProps({
     judul: String,
@@ -51,7 +51,8 @@ const simpan = (lanjut) => {
 };
 
 const adaGalat = computed(() => Object.keys(form.errors).length > 0);
-const batal = computed(() => (ubah.value ? `/admin/broadcast/${p.id}` : '/admin/broadcast'));
+const page = usePage();
+const batal = computed(() => bacaDari(page.url) ?? (ubah.value ? `/admin/broadcast/${p.id}` : '/admin/broadcast'));
 </script>
 
 <template>

@@ -1,8 +1,9 @@
 <script setup>
+import TabHalaman from '../../Components/TabHalaman.vue';
+import { tabNilai } from '../../nilai';
 import { computed, reactive, ref } from 'vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { CircleAlert, CircleCheck } from 'lucide-vue-next';
-import { tanggalPanjang } from '../../format';
+import { Check, CircleAlert, Clock } from 'lucide-vue-next';
 
 const props = defineProps({
     judul: String,
@@ -90,6 +91,7 @@ const simpan = () => {
 
 <template>
     <Head title="Nilai" />
+    <TabHalaman :tab="tabNilai" aktif="input" />
 
     <div v-if="!kelas" class="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
         <h2 class="text-xl font-bold text-slate-900">Belum ada kelas</h2>
@@ -97,8 +99,8 @@ const simpan = () => {
     </div>
 
     <div v-else class="space-y-4">
-        <section class="space-y-3 rounded-2xl bg-white p-4 ring-1 ring-slate-200">
-            <p class="text-base font-semibold text-slate-900">{{ kelas.nama_kelas }}</p>
+        <section class="grid grid-cols-2 gap-3">
+            <p class="col-span-2 justify-self-start rounded-lg bg-aksen-lembut px-3 py-2 text-base font-semibold text-aksen-gelap">{{ kelas.nama_kelas }}</p>
 
             <div>
                 <label for="materi" class="block text-base font-medium text-slate-800">Materi</label>
@@ -112,7 +114,7 @@ const simpan = () => {
                 </select>
             </div>
 
-            <div>
+            <div class="order-1 col-span-2">
                 <label for="jenis" class="block text-base font-medium text-slate-800">Jenis penilaian</label>
                 <select
                     id="jenis"
@@ -134,12 +136,11 @@ const simpan = () => {
                     class="mt-1 h-12 w-full rounded-lg border border-slate-300 px-3 text-base focus:border-aksen focus:outline-2 focus:outline-aksen"
                     @change="ganti('tanggal', $event)"
                 />
-                <p class="mt-1 text-base text-slate-600">{{ tanggalPanjang(filter.tanggal) }}</p>
             </div>
 
-            <p class="text-base text-slate-700">
+            <p class="order-2 col-span-2 text-base text-slate-700">
                 Nilai {{ kkm }} ke atas berstatus <strong>Lulus</strong>, di bawahnya <strong>Perlu ulang</strong>.
-                Terisi {{ terisi }} dari {{ baris.length }} murid.
+                {{ terisi }} dari {{ baris.length }} terisi.
             </p>
         </section>
 
@@ -153,7 +154,8 @@ const simpan = () => {
                 <div class="flex items-center justify-between gap-3">
                     <div class="min-w-0">
                         <p class="truncate text-base font-semibold text-slate-900">{{ b.nama }}</p>
-                        <p class="text-base text-slate-600">NIS {{ b.nis }}</p>
+                        <p v-if="statusNilai(b.nilai) === 'lulus'" class="flex items-center gap-1.5 text-base text-green-800"><Check class="size-5" aria-hidden="true" /> Lulus</p>
+                        <p v-else-if="statusNilai(b.nilai) === 'ulang'" class="flex items-center gap-1.5 text-base text-orange-800"><Clock class="size-5" aria-hidden="true" /> Perlu ulang</p>
                     </div>
                     <div class="shrink-0">
                         <label :for="`nilai-${b.id}`" class="sr-only">Nilai {{ b.nama }}</label>
@@ -166,17 +168,10 @@ const simpan = () => {
                             max="100"
                             step="0.01"
                             placeholder="0–100"
-                            class="h-12 w-28 rounded-lg border border-slate-300 px-3 text-right text-base focus:border-aksen focus:outline-2 focus:outline-aksen"
+                            class="h-12 w-20 rounded-xl border border-slate-300 px-3 text-right text-base focus:border-aksen focus:outline-2 focus:outline-aksen"
                         />
                     </div>
                 </div>
-
-                <p v-if="statusNilai(b.nilai) === 'lulus'" class="mt-2 flex items-center gap-1.5 text-base font-semibold text-green-800">
-                    <CircleCheck class="size-5" aria-hidden="true" /> Lulus
-                </p>
-                <p v-else-if="statusNilai(b.nilai) === 'ulang'" class="mt-2 flex items-center gap-1.5 text-base font-semibold text-amber-900">
-                    <CircleAlert class="size-5" aria-hidden="true" /> Perlu ulang
-                </p>
 
                 <input
                     v-if="statusNilai(b.nilai)"

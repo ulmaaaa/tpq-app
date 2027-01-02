@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Pencil, Plus, Trash2 } from 'lucide-vue-next';
 import { tanggalLengkap, tanggalPanjang } from '../../format';
-import { geserBulan, kegiatanPadaHari, namaBulan, NAMA_HARI, susunBulan } from '../../kalender';
+import { geserBulan, hariHijriah, jamAgenda, JENIS, LIBUR, rentangHijriah, tanggalHijriah, kegiatanPadaHari, namaBulan, NAMA_HARI, susunBulan } from '../../kalender';
 import { kelasTombolTepi, kelasTombolUtama, tautanDari } from '../../ui';
 
 const props = defineProps({
@@ -30,10 +30,13 @@ const pilihHari = (tanggal) => {
 
 const tampil = computed(() => (dipilih.value ? kegiatanHari(dipilih.value) : props.kegiatan));
 
+const liburBulan = computed(() => Object.entries(LIBUR).filter(([t]) => t.startsWith(props.bulan)));
+const merah = (t) => !!LIBUR[t] || new Date(`${t}T00:00:00`).getDay() === 0;
+
 const labelSel = (sel) => {
     const n = kegiatanHari(sel.tanggal).length;
 
-    return `${tanggalPanjang(sel.tanggal)}${sel.tanggal === props.hariIni ? ', hari ini' : ''}, ${n > 0 ? `${n} kegiatan` : 'tidak ada kegiatan'}`;
+    return `${tanggalPanjang(sel.tanggal)}, ${tanggalHijriah(sel.tanggal)}${LIBUR[sel.tanggal] ? `, ${LIBUR[sel.tanggal]}` : ''}${sel.tanggal === props.hariIni ? ', hari ini' : ''}, ${n > 0 ? `${n} kegiatan` : 'tidak ada kegiatan'}`;
 };
 
 const rentang = (k) =>
@@ -64,7 +67,10 @@ const hrefTambah = computed(() => {
                 <ChevronLeft class="size-5" aria-hidden="true" />
                 <span class="hidden sm:inline">Sebelumnya</span>
             </Link>
-            <h2 class="text-xl font-bold text-slate-900" aria-live="polite">{{ namaBulan(bulan) }}</h2>
+            <h2 class="text-center text-xl font-bold text-slate-900" aria-live="polite">
+                    {{ namaBulan(bulan) }}
+                    <span class="block text-sm font-normal text-slate-600">{{ rentangHijriah(bulan) }}</span>
+                </h2>
             <Link :href="hrefBulan(1)" :class="kelasTombolTepi" class="!px-3" aria-label="Bulan berikutnya">
                 <span class="hidden sm:inline">Berikutnya</span>
                 <ChevronRight class="size-5" aria-hidden="true" />
@@ -92,9 +98,9 @@ const hrefTambah = computed(() => {
                     <button
                         v-else
                         type="button"
-                        class="relative flex min-h-12 flex-col items-center justify-center rounded-lg text-base"
+                        class="relative flex min-h-14 flex-col items-center justify-center rounded-lg text-base"
                         :class="[
-                            dipilih === sel.tanggal ? 'bg-aksen-gelap font-bold text-white' : 'text-slate-900 hover:bg-slate-100',
+                            dipilih === sel.tanggal ? 'bg-aksen-gelap font-bold text-white' : merah(sel.tanggal) ? 'font-semibold text-red-700 hover:bg-red-50' : 'text-slate-900 hover:bg-slate-100',
                             sel.tanggal === hariIni && dipilih !== sel.tanggal ? 'font-bold ring-2 ring-aksen' : '',
                         ]"
                         :aria-label="labelSel(sel)"
@@ -102,16 +108,29 @@ const hrefTambah = computed(() => {
                         @click="pilihHari(sel.tanggal)"
                     >
                         {{ sel.hari }}
-                        <span
-                            v-if="kegiatanHari(sel.tanggal).length"
-                            class="mt-0.5 block size-1.5 rounded-full"
-                            :class="dipilih === sel.tanggal ? 'bg-white' : 'bg-aksen'"
-                            aria-hidden="true"
-                        />
+                        <span class="text-xs leading-none opacity-70" aria-hidden="true">{{ hariHijriah(sel.tanggal) }}</span>
+                        <span class="mt-0.5 flex h-1.5 gap-0.5" aria-hidden="true">
+                            <span
+                                v-for="jenis in [...new Set(kegiatanHari(sel.tanggal).map((k) => k.jenis))]"
+                                :key="jenis"
+                                class="size-1.5 rounded-full"
+                                :class="dipilih === sel.tanggal ? 'bg-white' : JENIS[jenis]?.titik"
+                            />
+                        </span>
                     </button>
                 </template>
             </div>
-            <p class="mt-2 px-1 text-base text-slate-600">Titik di bawah angka berarti ada kegiatan. Tekan satu tanggal untuk melihat kegiatannya saja.</p>
+            <ul class="mt-2 flex flex-wrap gap-4 px-1 text-base text-slate-700">
+                <li v-for="j in JENIS" :key="j.label" class="flex items-center gap-2"><span class="size-2 rounded-full" :class="j.titik" aria-hidden="true" />{{ j.label }}</li>
+            </ul>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-4 text-base">
+            <p v-if="dipilih" class="font-semibold">{{ tanggalHijriah(dipilih) }}</p>
+            <p v-else class="text-slate-600">Angka kecil adalah tanggal Hijriah. Angka merah berarti Minggu atau libur.</p>
+            <ul v-if="liburBulan.length" class="mt-2 space-y-1 text-red-800">
+                <li v-for="[t, nama] in liburBulan" :key="t">{{ tanggalLengkap(t) }}: {{ nama }}</li>
+            </ul>
         </section>
 
         <!-- Daftar kegiatan -->
@@ -136,6 +155,10 @@ const hrefTambah = computed(() => {
                         <CalendarDays class="size-5 shrink-0" aria-hidden="true" /> {{ rentang(k) }}
                     </p>
                     <h3 class="mt-1 text-lg font-bold text-slate-900">{{ k.judul }}</h3>
+                    <p class="mt-1 flex flex-wrap items-center gap-2 text-base text-slate-700">
+                        <span class="rounded-lg px-2 py-1 font-semibold" :class="JENIS[k.jenis]?.lencana">{{ JENIS[k.jenis]?.label }}</span>
+                        {{ jamAgenda(k) }}
+                    </p>
                     <p v-if="k.lokasi" class="mt-1 flex items-center gap-2 text-base text-slate-700">
                         <MapPin class="size-5 shrink-0" aria-hidden="true" /> {{ k.lokasi }}
                     </p>

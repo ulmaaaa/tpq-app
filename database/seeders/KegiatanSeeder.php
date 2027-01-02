@@ -25,6 +25,13 @@ class KegiatanSeeder extends Seeder
         foreach ($daftar as [$judul, $deskripsi, $mulai, $selesai, $lokasi]) {
             Kegiatan::create([
                 'judul' => $judul,
+                'jenis' => match (true) {
+                    stripos($judul, 'ujian') !== false => 'ujian',
+                    stripos($judul, 'rapat') !== false => 'rapat',
+                    default => 'kegiatan',
+                },
+                'jam_mulai' => stripos($judul, 'libur') !== false ? null : '15:30',
+                'jam_selesai' => stripos($judul, 'libur') !== false ? null : '17:00',
                 'deskripsi' => $deskripsi,
                 'tanggal_mulai' => $hariIni->copy()->addDays($mulai)->toDateString(),
                 'tanggal_selesai' => $selesai === null ? null : $hariIni->copy()->addDays($selesai)->toDateString(),

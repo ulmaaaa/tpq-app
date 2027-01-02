@@ -38,6 +38,9 @@ class KegiatanController extends Controller
             'kegiatan' => [
                 'id' => $kegiatan->id,
                 'judul' => $kegiatan->judul,
+                'jenis' => $kegiatan->jenis,
+                'jam_mulai' => $kegiatan->jam_mulai ? substr($kegiatan->jam_mulai, 0, 5) : null,
+                'jam_selesai' => $kegiatan->jam_selesai ? substr($kegiatan->jam_selesai, 0, 5) : null,
                 'deskripsi' => $kegiatan->deskripsi,
                 'tanggal_mulai' => $kegiatan->tanggal_mulai->format('Y-m-d'),
                 'tanggal_selesai' => $kegiatan->tanggal_selesai?->format('Y-m-d'),
@@ -70,6 +73,9 @@ class KegiatanController extends Controller
     {
         return [
             'judul' => $data['judul'],
+            'jenis' => $data['jenis'] ?? 'kegiatan',
+            'jam_mulai' => $data['jam_mulai'] ?? null,
+            'jam_selesai' => $data['jam_selesai'] ?? null,
             'deskripsi' => $data['deskripsi'] ?? null,
             'tanggal_mulai' => $data['tanggal_mulai'],
             'tanggal_selesai' => $data['tanggal_selesai'] ?? null,

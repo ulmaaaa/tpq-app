@@ -19,30 +19,20 @@ const label = { izin: 'Izin', sakit: 'Sakit', alpa: 'Alpa' };
     <Head title="Absensi tersimpan" />
 
     <div class="space-y-4">
-        <section class="rounded-2xl bg-white p-6 text-center ring-1 ring-slate-200">
-            <CircleCheck class="mx-auto size-12 text-green-700" aria-hidden="true" />
-            <h2 class="mt-2 text-xl font-bold text-slate-900">Absensi tersimpan</h2>
-            <p class="mt-1 text-base text-slate-700">{{ kelas.nama_kelas }}</p>
-            <p class="text-base text-slate-600">{{ tanggalPanjang(tanggal) }}</p>
-        </section>
+        <p role="status" class="flex items-center gap-2 rounded-2xl border border-green-700 bg-green-50 p-4 text-base font-bold text-green-900">
+            <CircleCheck class="size-5" aria-hidden="true" /> Absensi tersimpan
+        </p>
 
-        <section class="grid grid-cols-2 gap-3" aria-label="Ringkasan absensi">
-            <div class="rounded-2xl bg-green-50 p-4 text-center ring-1 ring-green-200">
-                <p class="text-2xl font-bold text-green-900">{{ ringkasan.hadir }}</p>
-                <p class="text-base text-green-900">Hadir</p>
-            </div>
-            <div class="rounded-2xl bg-blue-50 p-4 text-center ring-1 ring-blue-200">
-                <p class="text-2xl font-bold text-blue-900">{{ ringkasan.izin }}</p>
-                <p class="text-base text-blue-900">Izin</p>
-            </div>
-            <div class="rounded-2xl bg-amber-50 p-4 text-center ring-1 ring-amber-200">
-                <p class="text-2xl font-bold text-amber-900">{{ ringkasan.sakit }}</p>
-                <p class="text-base text-amber-900">Sakit</p>
-            </div>
-            <div class="rounded-2xl bg-red-50 p-4 text-center ring-1 ring-red-200">
-                <p class="text-2xl font-bold text-red-900">{{ ringkasan.alpa }}</p>
-                <p class="text-base text-red-900">Alpa</p>
-            </div>
+        <section class="rounded-2xl border border-slate-200 bg-white p-4" aria-label="Ringkasan absensi">
+            <p class="text-base text-slate-600">Ringkasan absensi</p>
+            <h2 class="text-base font-bold text-slate-900">{{ kelas.nama_kelas }}</h2>
+            <p class="text-base text-slate-600">{{ tanggalPanjang(tanggal) }}</p>
+            <ul class="mt-3 grid grid-cols-2 gap-2 text-center text-base font-semibold">
+                <li class="rounded-xl bg-green-50 p-3 text-green-900">✓ {{ ringkasan.hadir }} Hadir</li>
+                <li class="rounded-xl bg-blue-50 p-3 text-blue-900">◷ {{ ringkasan.izin }} Izin</li>
+                <li class="rounded-xl bg-amber-50 p-3 text-amber-900">⊞ {{ ringkasan.sakit }} Sakit</li>
+                <li class="rounded-xl bg-red-50 p-3 text-red-900">⊗ {{ ringkasan.alpa }} Alpa</li>
+            </ul>
         </section>
 
         <section v-if="tidakHadir.length" class="rounded-2xl bg-white p-5 ring-1 ring-slate-200">

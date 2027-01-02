@@ -34,6 +34,7 @@ export const bacaDari = (url) => {
 };
 
 const POLA_LABEL = [
+    [/^\/admin\/dashboard/, 'Kembali ke dashboard'],
     [/\/ubah(\?|$)/, 'Kembali ke formulir'],
     [/^\/admin\/guru\/kelas\/\d+/, 'Kembali ke detail kelas'],
     [/^\/admin\/guru\/kelas(\?|$)/, 'Kembali ke daftar kelas'],

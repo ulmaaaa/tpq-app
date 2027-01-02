@@ -90,3 +90,58 @@ export const statusAgenda = (k, hariIni) => {
 
     return 'Sedang berlangsung';
 };
+
+/** Jenis agenda: label dan warna (selalu tampil bersama teks, bukan warna saja). */
+export const JENIS = {
+    ujian: { label: 'Ujian', titik: 'bg-green-700', lencana: 'bg-green-50 text-green-900' },
+    kegiatan: { label: 'Kegiatan', titik: 'bg-blue-700', lencana: 'bg-blue-50 text-blue-900' },
+    rapat: { label: 'Rapat', titik: 'bg-orange-800', lencana: 'bg-orange-50 text-orange-900' },
+};
+
+export const jamAgenda = (k) =>
+    k.jam_mulai ? `${[k.jam_mulai, k.jam_selesai].filter(Boolean).join('–').replaceAll(':', '.')} WIB` : '';
+
+/** Libur nasional dan cuti bersama (SKB 3 Menteri 2027). Tambahkan tahun baru di sini. */
+export const LIBUR = {
+    '2026-12-24': 'Cuti bersama Natal',
+    '2026-12-25': 'Natal',
+    '2027-01-01': 'Tahun Baru Masehi',
+    '2027-01-05': 'Isra Mikraj',
+    '2027-02-05': 'Cuti bersama Imlek',
+    '2027-02-06': 'Tahun Baru Imlek',
+    '2027-03-08': 'Nyepi',
+    '2027-03-09': 'Cuti bersama Idulfitri',
+    '2027-03-10': 'Idulfitri',
+    '2027-03-11': 'Idulfitri',
+    '2027-03-12': 'Cuti bersama Idulfitri',
+    '2027-03-15': 'Cuti bersama Idulfitri',
+    '2027-03-25': 'Cuti bersama Wafat Yesus Kristus',
+    '2027-03-26': 'Wafat Yesus Kristus',
+    '2027-03-28': 'Paskah',
+    '2027-05-01': 'Hari Buruh',
+    '2027-05-06': 'Kenaikan Yesus Kristus',
+    '2027-05-17': 'Iduladha',
+    '2027-05-18': 'Cuti bersama Iduladha',
+    '2027-05-19': 'Cuti bersama Waisak',
+    '2027-05-20': 'Waisak',
+    '2027-06-01': 'Hari Lahir Pancasila',
+    '2027-06-06': 'Tahun Baru Islam',
+    '2027-08-15': 'Maulid Nabi',
+    '2027-08-17': 'Hari Kemerdekaan',
+    '2027-12-24': 'Cuti bersama Natal',
+    '2027-12-25': 'Natal',
+    '2027-12-26': 'Isra Mikraj',
+};
+
+// Kalender Hijriah Umm al-Qura; bisa selisih sehari dari penetapan pemerintah.
+const hijriah = (opsi) => (t) => new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura', opsi).format(new Date(`${t}T00:00:00`));
+export const tanggalHijriah = hijriah({ day: 'numeric', month: 'long', year: 'numeric' });
+export const hariHijriah = hijriah({ day: 'numeric' });
+
+const bulanHijriah = hijriah({ month: 'long', year: 'numeric' });
+/** Bulan Hijriah yang tercakup dalam satu bulan Masehi ("YYYY-MM"). */
+export const rentangHijriah = (bulan) => {
+    const [y, m] = bulan.split('-').map(Number);
+    const akhir = String(new Date(y, m, 0).getDate()).padStart(2, '0');
+    return [...new Set([bulanHijriah(`${bulan}-01`), bulanHijriah(`${bulan}-${akhir}`)])].join(' – ');
+};

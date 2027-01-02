@@ -16,6 +16,9 @@ const k = props.kegiatan;
 
 const form = useForm({
     judul: k?.judul ?? '',
+    jenis: k?.jenis ?? 'kegiatan',
+    jam_mulai: k?.jam_mulai ?? '',
+    jam_selesai: k?.jam_selesai ?? '',
     deskripsi: k?.deskripsi ?? '',
     tanggal_mulai: k?.tanggal_mulai ?? props.tanggalAwal ?? '',
     tanggal_selesai: k?.tanggal_selesai ?? '',
@@ -48,6 +51,23 @@ const adaGalat = computed(() => Object.keys(form.errors).length > 0);
             <FormField label="Judul kegiatan" untuk="judul" :error="form.errors.judul" wajib>
                 <input id="judul" v-model="form.judul" type="text" maxlength="150" :class="kelasInput" autofocus />
             </FormField>
+
+            <FormField label="Jenis agenda" untuk="jenis" :error="form.errors.jenis" wajib>
+                <select id="jenis" v-model="form.jenis" :class="kelasInput">
+                    <option value="ujian">Ujian</option>
+                    <option value="kegiatan">Kegiatan</option>
+                    <option value="rapat">Rapat</option>
+                </select>
+            </FormField>
+
+            <div class="grid gap-4 md:grid-cols-2">
+                <FormField label="Jam mulai" untuk="jam_mulai" :error="form.errors.jam_mulai" hint="Boleh dikosongkan.">
+                    <input id="jam_mulai" v-model="form.jam_mulai" type="time" :class="kelasInput" />
+                </FormField>
+                <FormField label="Jam selesai" untuk="jam_selesai" :error="form.errors.jam_selesai" hint="Boleh dikosongkan.">
+                    <input id="jam_selesai" v-model="form.jam_selesai" type="time" :class="kelasInput" />
+                </FormField>
+            </div>
 
             <div class="grid gap-4 md:grid-cols-2">
                 <FormField label="Tanggal mulai" untuk="tanggal_mulai" :error="form.errors.tanggal_mulai" wajib>

@@ -42,7 +42,19 @@ $halaman = fn (string $judul, string $modul) => fn () => Inertia::render('Halama
     'modul' => $modul,
 ]);
 
-$profil = fn () => Inertia::render('Profil', ['judul' => 'Profil']);
+$profil = function () {
+    $guru = auth()->user()->guru;
+    $kelas = $guru?->kelas()->orderBy('id')->first();
+
+    return Inertia::render('Profil', [
+        'judul' => 'Profil',
+        'detail' => [
+            'no_hp' => $guru?->no_hp,
+            'kelas' => $kelas?->nama_kelas,
+            'jumlahMurid' => $kelas?->murid()->where('status', 'aktif')->count(),
+        ],
+    ]);
+};
 
 // ADMIN
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () use ($halaman, $profil) {
@@ -133,6 +145,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () us
 // GURU
 Route::middleware(['auth', 'role:guru'])->prefix('guru')->group(function () use ($halaman, $profil) {
     Route::get('/kelas-saya', [KelasSayaController::class, 'index']);
+    Route::get('/nilai/laporan', [\App\Http\Controllers\Guru\LaporanNilaiController::class, 'index']);
+    Route::get('/rapot/{murid}', [\App\Http\Controllers\Guru\LaporanNilaiController::class, 'rapot'])->whereNumber('murid');
+    Route::get('/murid/{murid}', [\App\Http\Controllers\Guru\MuridController::class, 'show'])->whereNumber('murid');
 
     Route::get('/absensi', [AbsensiController::class, 'index']);
     Route::post('/absensi', [AbsensiController::class, 'store']);

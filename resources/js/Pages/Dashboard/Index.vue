@@ -50,7 +50,7 @@ const dari = (href) => tautanDari(href, page.url);
                 <Link :href="dari('/admin/keuangan/transaksi/tambah')" :class="kelasTombolTepi">
                     <Wallet class="size-5" aria-hidden="true" /> Catat transaksi
                 </Link>
-                <Link href="/admin/broadcast/buat" :class="kelasTombolTepi">
+                <Link :href="dari('/admin/broadcast/buat')" :class="kelasTombolTepi">
                     <Megaphone class="size-5" aria-hidden="true" /> Buat broadcast
                 </Link>
             </div>

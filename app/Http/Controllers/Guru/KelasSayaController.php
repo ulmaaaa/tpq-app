@@ -80,6 +80,39 @@ class KelasSayaController extends GuruController
             ];
         })->values();
 
+        // --- Persentase hadir 7 hari terakhir (termasuk hari ini) ---
+        $pekan = Absensi::whereIn('murid_id', $idMurid)
+            ->whereBetween('tanggal', [$hariIni->copy()->subDays(6)->toDateString(), $hariIni->toDateString()]);
+        $tercatat = (clone $pekan)->count();
+        $kehadiran = $tercatat > 0 ? (int) round((clone $pekan)->where('status', 'hadir')->count() * 100 / $tercatat) : null;
+
+        // --- Grafik: persentase hadir per hari, 5 hari tercatat terakhir ---
+        $grafik = (clone $pekan)->get()
+            ->groupBy(fn ($a) => $a->tanggal->format('Y-m-d'))
+            ->sortKeys()
+            ->map(fn ($baris, $tanggal) => [
+                'tanggal' => $tanggal,
+                'persen' => (int) round($baris->where('status', 'hadir')->count() * 100 / $baris->count()),
+            ])->values()->take(-5)->values();
+
+        // --- Penilaian terakhir (tanggal dan materi terbaru) ---
+        $akhir = Nilai::with('materi')->whereIn('murid_id', $idMurid)->orderByDesc('tanggal')->orderByDesc('id')->first();
+        $nilaiTerbaru = null;
+
+        if ($akhir) {
+            $set = Nilai::whereIn('murid_id', $idMurid)
+                ->where('materi_id', $akhir->materi_id)
+                ->whereDate('tanggal', $akhir->tanggal->format('Y-m-d'))
+                ->get();
+            $lulus = $set->filter(fn ($n) => $n->isLulus())->count();
+            $nilaiTerbaru = [
+                'materi' => $akhir->materi?->nama_materi,
+                'rata' => (int) round($set->avg(fn ($n) => (float) $n->nilai)),
+                'lulus' => $lulus,
+                'ulang' => $set->count() - $lulus,
+            ];
+        }
+
         // --- Agenda terdekat ---
         $agenda = Kegiatan::where('tanggal_mulai', '>=', $hariIni->toDateString())
             ->orderBy('tanggal_mulai')
@@ -88,6 +121,9 @@ class KelasSayaController extends GuruController
             ->map(fn ($k) => [
                 'id' => $k->id,
                 'judul' => $k->judul,
+                'jenis' => $k->jenis,
+                'jam_mulai' => $k->jam_mulai ? substr($k->jam_mulai, 0, 5) : null,
+                'jam_selesai' => $k->jam_selesai ? substr($k->jam_selesai, 0, 5) : null,
                 'lokasi' => $k->lokasi,
                 'tanggal_mulai' => $k->tanggal_mulai->format('Y-m-d'),
             ]);
@@ -107,6 +143,9 @@ class KelasSayaController extends GuruController
                 'total' => $murid->count(),
                 'hitung' => $hitung,
             ],
+            'kehadiranPekan' => $kehadiran,
+            'grafik' => $grafik,
+            'nilaiTerbaru' => $nilaiTerbaru,
             'jumlahPerluPerhatian' => $daftarMurid->filter(fn ($m) => count($m['perhatian']) > 0)->count(),
             'murid' => $daftarMurid,
             'agenda' => $agenda,

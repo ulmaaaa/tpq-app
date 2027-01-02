@@ -1,10 +1,14 @@
 <script setup>
 import { computed, reactive } from 'vue';
-import { Head, Link, useForm } from '@inertiajs/vue3';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { CircleCheck, Info } from 'lucide-vue-next';
 import FormField from '../../../Components/FormField.vue';
 import FormWali from '../../../Components/FormWali.vue';
-import { kelasInput, kelasTombolTepi, kelasTombolUtama, labelHubungan } from '../../../ui';
+import { bacaDari, kelasInput, kelasTombolTepi, kelasTombolUtama, labelHubungan } from '../../../ui';
+
+const page = usePage();
+// Batal kembali ke halaman asal (?dari=...), mis. dashboard.
+const batal = computed(() => bacaDari(page.url) ?? (ubah.value ? `/admin/murid/${m.id}` : '/admin/murid'));
 
 const props = defineProps({
     judul: String,
@@ -173,7 +177,7 @@ const adaGalat = computed(() => Object.keys(form.errors).length > 0);
         </section>
 
         <div class="flex flex-wrap justify-end gap-3">
-            <Link :href="ubah ? `/admin/murid/${m.id}` : '/admin/murid'" :class="kelasTombolTepi">Batal</Link>
+            <Link :href="batal" :class="kelasTombolTepi">Batal</Link>
             <button type="submit" :class="kelasTombolUtama" :disabled="form.processing">
                 {{ form.processing ? 'Menyimpan…' : ubah ? 'Simpan perubahan' : 'Simpan murid' }}
             </button>
