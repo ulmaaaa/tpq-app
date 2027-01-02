@@ -1,4 +1,5 @@
 <script setup>
+import { konfirmasi } from '../../../konfirmasi';
 import { computed, ref } from 'vue';
 import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { Pencil, Trash2, TrendingDown, TrendingUp } from 'lucide-vue-next';
@@ -38,8 +39,8 @@ const simpan = () => {
     }
 };
 
-const hapus = (k) => {
-    if (window.confirm(`Hapus kategori ${k.nama_kategori}? Tindakan ini tidak bisa dibatalkan.`)) {
+const hapus = async (k) => {
+    if (await konfirmasi(`Hapus kategori ${k.nama_kategori}? Tindakan ini tidak bisa dibatalkan.`)) {
         router.delete(`/admin/keuangan/kategori/${k.id}`, { preserveScroll: true });
     }
 };

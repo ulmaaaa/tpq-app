@@ -1,4 +1,5 @@
 <script setup>
+import { konfirmasi } from '../../../konfirmasi';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { Plus, Undo2 } from 'lucide-vue-next';
 import TombolKembali from '../../../Components/TombolKembali.vue';
@@ -10,10 +11,10 @@ const props = defineProps({
     penjualan: Object,
 });
 
-const batalkan = () => {
+const batalkan = async () => {
     const pesan = `Batalkan penjualan ${tanggalPanjang(props.penjualan.tanggal)} senilai ${rupiah(props.penjualan.total)}? Stok barang akan dikembalikan dan data penjualan ini dihapus. Tindakan ini tidak bisa dibatalkan.`;
 
-    if (window.confirm(pesan)) {
+    if (await konfirmasi(pesan, { judul: 'Batalkan penjualan?', ya: 'Ya, batalkan', tidak: 'Kembali' })) {
         router.delete(`/admin/penjualan/${props.penjualan.id}`);
     }
 };

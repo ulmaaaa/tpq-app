@@ -1,4 +1,5 @@
 <script setup>
+import { konfirmasi } from '../../../konfirmasi';
 import { computed, ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { CircleAlert, CircleCheck, Clock, Info, Pencil, Send, Trash2 } from 'lucide-vue-next';
@@ -63,19 +64,19 @@ const kirimBerikutnya = () => {
     if (belumDikirim.value.length) kirim(belumDikirim.value[0]);
 };
 
-const selesaikan = () => {
+const selesaikan = async () => {
     const sisa = belumDikirim.value.length;
     const pesan = sisa > 0
         ? `Masih ada ${sisa} wali yang belum dikirimi. Tetap selesaikan broadcast ini?`
         : 'Semua wali sudah dikirimi. Selesaikan broadcast ini?';
 
-    if (window.confirm(pesan)) {
+    if (await konfirmasi(pesan, { judul: 'Selesaikan broadcast?', ya: 'Ya, selesaikan' })) {
         router.post(`/admin/broadcast/${props.pengumuman.id}/selesai`, {}, { preserveScroll: true });
     }
 };
 
-const hapus = () => {
-    if (window.confirm(`Hapus draf "${props.pengumuman.judul}"? Catatan pengiriman ke wali juga ikut terhapus.`)) {
+const hapus = async () => {
+    if (await konfirmasi(`Hapus draf "${props.pengumuman.judul}"? Catatan pengiriman ke wali juga ikut terhapus.`)) {
         router.delete(`/admin/broadcast/${props.pengumuman.id}`);
     }
 };

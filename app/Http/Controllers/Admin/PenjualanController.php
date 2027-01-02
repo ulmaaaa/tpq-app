@@ -139,7 +139,7 @@ class PenjualanController extends Controller
             return $penjualan;
         });
 
-        return redirect("/admin/penjualan/{$penjualan->id}")->with('sukses', 'Penjualan sudah dicatat dan stok diperbarui.');
+        return redirect("/admin/penjualan/{$penjualan->id}")->with('sukses', 'Penjualan berhasil dicatat dan stok telah diperbarui.');
     }
 
     public function show(Penjualan $penjualan): Response
@@ -176,6 +176,6 @@ class PenjualanController extends Controller
             $penjualan->delete(); // detail_penjualan ikut terhapus (ON DELETE CASCADE)
         });
 
-        return redirect('/admin/penjualan')->with('sukses', 'Penjualan dibatalkan dan stok barang sudah dikembalikan.');
+        return redirect('/admin/penjualan')->with('sukses', 'Penjualan dibatalkan dan stok barang berhasil dikembalikan.');
     }
 }

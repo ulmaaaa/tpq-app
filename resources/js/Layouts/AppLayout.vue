@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { usePage } from '@inertiajs/vue3';
 import AdminShell from './AdminShell.vue';
 import MobileShell from './MobileShell.vue';
+import DialogKonfirmasi from '../Components/DialogKonfirmasi.vue';
 
 const page = usePage();
 const peran = computed(() => page.props.auth.user?.role);
@@ -15,4 +16,5 @@ const peran = computed(() => page.props.auth.user?.role);
     <MobileShell v-else>
         <slot />
     </MobileShell>
+    <DialogKonfirmasi />
 </template>

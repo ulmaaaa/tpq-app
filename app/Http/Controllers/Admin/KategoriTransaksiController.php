@@ -34,14 +34,14 @@ class KategoriTransaksiController extends Controller
     {
         $kategori = KategoriTransaksi::create($request->validated());
 
-        return back()->with('sukses', "Kategori {$kategori->nama_kategori} sudah ditambahkan.");
+        return back()->with('sukses', "Kategori {$kategori->nama_kategori} berhasil ditambahkan.");
     }
 
     public function update(SimpanKategoriRequest $request, KategoriTransaksi $kategori): RedirectResponse
     {
         $kategori->update($request->validated());
 
-        return back()->with('sukses', "Kategori {$kategori->nama_kategori} sudah diperbarui.");
+        return back()->with('sukses', "Kategori {$kategori->nama_kategori} berhasil diperbarui.");
     }
 
     public function destroy(KategoriTransaksi $kategori): RedirectResponse
@@ -55,6 +55,6 @@ class KategoriTransaksiController extends Controller
         $nama = $kategori->nama_kategori;
         $kategori->delete();
 
-        return back()->with('sukses', "Kategori {$nama} sudah dihapus.");
+        return back()->with('sukses', "Kategori {$nama} berhasil dihapus.");
     }
 }

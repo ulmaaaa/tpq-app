@@ -71,7 +71,7 @@ class MuridController extends Controller
             Murid::create($this->atribut($data, $this->idWali($data)));
         });
 
-        return redirect('/admin/murid')->with('sukses', "Murid {$data['nama']} sudah ditambahkan.");
+        return redirect('/admin/murid')->with('sukses', "Murid {$data['nama']} berhasil ditambahkan.");
     }
 
     /** Detail (profil) murid: hanya baca. Pengubahan lewat tombol "Ubah data". */
@@ -152,7 +152,7 @@ class MuridController extends Controller
             $murid->update($this->atribut($data, $this->idWali($data, $murid)));
         });
 
-        return redirect("/admin/murid/{$murid->id}")->with('sukses', "Data murid {$data['nama']} sudah diperbarui.");
+        return redirect("/admin/murid/{$murid->id}")->with('sukses', "Data murid {$data['nama']} berhasil diperbarui.");
     }
 
     public function destroy(Murid $murid): RedirectResponse
@@ -165,7 +165,7 @@ class MuridController extends Controller
         $nama = $murid->nama;
         $murid->delete();
 
-        return back()->with('sukses', "Murid {$nama} sudah dihapus.");
+        return back()->with('sukses', "Murid {$nama} berhasil dihapus.");
     }
 
     // ---------- bantu ----------

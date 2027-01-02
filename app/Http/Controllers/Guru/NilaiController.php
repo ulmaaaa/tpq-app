@@ -130,6 +130,6 @@ class NilaiController extends GuruController
             'materi_id' => $data['materi_id'],
             'jenis' => $data['jenis'],
             'tanggal' => $data['tanggal'],
-        ]))->with('sukses', "Nilai {$materi} untuk {$jumlah} murid sudah disimpan.");
+        ]))->with('sukses', "Nilai {$materi} untuk {$jumlah} murid berhasil disimpan.");
     }
 }

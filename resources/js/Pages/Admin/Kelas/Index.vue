@@ -1,4 +1,5 @@
 <script setup>
+import { konfirmasi } from '../../../konfirmasi';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { Eye, Plus, Trash2 } from 'lucide-vue-next';
 import TabGuruKelas from '../../../Components/TabGuruKelas.vue';
@@ -9,8 +10,8 @@ defineProps({
     kelas: Array,
 });
 
-const hapus = (k) => {
-    if (window.confirm(`Hapus kelas ${k.nama_kelas}? Tindakan ini tidak bisa dibatalkan.`)) {
+const hapus = async (k) => {
+    if (await konfirmasi(`Hapus kelas ${k.nama_kelas}? Tindakan ini tidak bisa dibatalkan.`)) {
         router.delete(`/admin/guru/kelas/${k.id}`, { preserveScroll: true });
     }
 };

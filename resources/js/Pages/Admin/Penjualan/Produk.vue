@@ -1,4 +1,5 @@
 <script setup>
+import { konfirmasi } from '../../../konfirmasi';
 import { ref } from 'vue';
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { CircleCheck, CircleX, Pencil, Trash2, TriangleAlert } from 'lucide-vue-next';
@@ -58,8 +59,8 @@ const simpan = () => {
     }
 };
 
-const hapus = (p) => {
-    if (window.confirm(`Hapus produk ${p.nama_produk}? Tindakan ini tidak bisa dibatalkan.`)) {
+const hapus = async (p) => {
+    if (await konfirmasi(`Hapus produk ${p.nama_produk}? Tindakan ini tidak bisa dibatalkan.`)) {
         router.delete(`/admin/penjualan/produk/${p.id}`, { preserveScroll: true });
     }
 };

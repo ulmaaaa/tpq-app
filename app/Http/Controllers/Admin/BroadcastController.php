@@ -137,7 +137,7 @@ class BroadcastController extends Controller
         $judul = $pengumuman->judul;
         $pengumuman->delete(); // catatan per wali ikut terhapus (ON DELETE CASCADE)
 
-        return redirect('/admin/broadcast')->with('sukses', "Draf \"{$judul}\" sudah dihapus.");
+        return redirect('/admin/broadcast')->with('sukses', "Draf \"{$judul}\" berhasil dihapus.");
     }
 
     /**

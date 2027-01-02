@@ -1,4 +1,5 @@
 <script setup>
+import { konfirmasi } from '../../../konfirmasi';
 import { onBeforeUnmount, ref } from 'vue';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { Eye, Plus, Search, Trash2 } from 'lucide-vue-next';
@@ -40,8 +41,8 @@ const reset = () => {
     kirim();
 };
 
-const hapus = (m) => {
-    if (window.confirm(`Hapus murid ${m.nama}? Tindakan ini tidak bisa dibatalkan.`)) {
+const hapus = async (m) => {
+    if (await konfirmasi(`Hapus murid ${m.nama}? Tindakan ini tidak bisa dibatalkan.`)) {
         router.delete(`/admin/murid/${m.id}`, { preserveScroll: true });
     }
 };

@@ -117,7 +117,7 @@ class KeuanganController extends Controller
             'user_id' => $request->user()->id,
         ]);
 
-        return redirect($this->halamanBulan($data['tanggal']))->with('sukses', 'Transaksi sudah dicatat.');
+        return redirect($this->halamanBulan($data['tanggal']))->with('sukses', 'Transaksi berhasil dicatat.');
     }
 
     public function edit(TransaksiKeuangan $transaksi): Response
@@ -150,14 +150,14 @@ class KeuanganController extends Controller
             'keterangan' => $data['keterangan'] ?? null,
         ]);
 
-        return redirect($this->halamanBulan($data['tanggal']))->with('sukses', 'Transaksi sudah diperbarui.');
+        return redirect($this->halamanBulan($data['tanggal']))->with('sukses', 'Transaksi berhasil diperbarui.');
     }
 
     public function destroy(TransaksiKeuangan $transaksi): RedirectResponse
     {
         $transaksi->delete();
 
-        return back()->with('sukses', 'Transaksi sudah dihapus.');
+        return back()->with('sukses', 'Transaksi berhasil dihapus.');
     }
 
     // ---------- bantu ----------

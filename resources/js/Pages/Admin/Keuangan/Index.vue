@@ -1,4 +1,5 @@
 <script setup>
+import { konfirmasi } from '../../../konfirmasi';
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { Pencil, Plus, Search, Tags, Trash2, TrendingDown, TrendingUp, Wallet } from 'lucide-vue-next';
@@ -58,9 +59,9 @@ const gantiJenis = () => {
     kirim();
 };
 
-const hapus = (t) => {
+const hapus = async (t) => {
     const pesan = `Hapus transaksi ${t.kategori} sebesar ${rupiah(t.nominal)} tanggal ${tanggalLengkap(t.tanggal)}? Tindakan ini tidak bisa dibatalkan.`;
-    if (window.confirm(pesan)) {
+    if (await konfirmasi(pesan)) {
         router.delete(`/admin/keuangan/transaksi/${t.id}`, { preserveScroll: true });
     }
 };

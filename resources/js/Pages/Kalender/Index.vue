@@ -1,4 +1,5 @@
 <script setup>
+import { konfirmasi } from '../../konfirmasi';
 import { computed, ref } from 'vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Pencil, Plus, Trash2 } from 'lucide-vue-next';
@@ -44,8 +45,8 @@ const rentang = (k) =>
         ? `${tanggalLengkap(k.tanggal_mulai)} – ${tanggalLengkap(k.tanggal_selesai)}`
         : tanggalLengkap(k.tanggal_mulai);
 
-const hapus = (k) => {
-    if (window.confirm(`Hapus kegiatan ${k.judul}? Tindakan ini tidak bisa dibatalkan.`)) {
+const hapus = async (k) => {
+    if (await konfirmasi(`Hapus kegiatan ${k.judul}? Tindakan ini tidak bisa dibatalkan.`)) {
         router.delete(`/admin/kalender/kegiatan/${k.id}`, { preserveScroll: true });
     }
 };

@@ -28,7 +28,7 @@ class KegiatanController extends Controller
 
         Kegiatan::create($this->atribut($data) + ['user_id' => $request->user()->id]);
 
-        return redirect($this->halamanBulan($data['tanggal_mulai']))->with('sukses', "Kegiatan {$data['judul']} sudah ditambahkan.");
+        return redirect($this->halamanBulan($data['tanggal_mulai']))->with('sukses', "Kegiatan {$data['judul']} berhasil ditambahkan.");
     }
 
     public function edit(Kegiatan $kegiatan): Response
@@ -56,7 +56,7 @@ class KegiatanController extends Controller
 
         $kegiatan->update($this->atribut($data));
 
-        return redirect($this->halamanBulan($data['tanggal_mulai']))->with('sukses', "Kegiatan {$data['judul']} sudah diperbarui.");
+        return redirect($this->halamanBulan($data['tanggal_mulai']))->with('sukses', "Kegiatan {$data['judul']} berhasil diperbarui.");
     }
 
     public function destroy(Kegiatan $kegiatan): RedirectResponse
@@ -64,7 +64,7 @@ class KegiatanController extends Controller
         $judul = $kegiatan->judul;
         $kegiatan->delete();
 
-        return back()->with('sukses', "Kegiatan {$judul} sudah dihapus.");
+        return back()->with('sukses', "Kegiatan {$judul} berhasil dihapus.");
     }
 
     // ---------- bantu ----------

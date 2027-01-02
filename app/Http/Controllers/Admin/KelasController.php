@@ -45,7 +45,7 @@ class KelasController extends Controller
             'guru_id' => $data['guru_id'] ?? null,
         ]);
 
-        return redirect('/admin/guru/kelas')->with('sukses', "Kelas {$data['nama_kelas']} sudah ditambahkan.");
+        return redirect('/admin/guru/kelas')->with('sukses', "Kelas {$data['nama_kelas']} berhasil ditambahkan.");
     }
 
     /** Detail kelas: hanya baca. */
@@ -83,7 +83,7 @@ class KelasController extends Controller
             'guru_id' => $data['guru_id'] ?? null,
         ]);
 
-        return redirect("/admin/guru/kelas/{$kelas->id}")->with('sukses', "Data kelas {$data['nama_kelas']} sudah diperbarui.");
+        return redirect("/admin/guru/kelas/{$kelas->id}")->with('sukses', "Data kelas {$data['nama_kelas']} berhasil diperbarui.");
     }
 
     public function destroy(Kelas $kelas): RedirectResponse
@@ -101,7 +101,7 @@ class KelasController extends Controller
         $nama = $kelas->nama_kelas;
         $kelas->delete();
 
-        return back()->with('sukses', "Kelas {$nama} sudah dihapus.");
+        return back()->with('sukses', "Kelas {$nama} berhasil dihapus.");
     }
 
     // ---------- bantu ----------

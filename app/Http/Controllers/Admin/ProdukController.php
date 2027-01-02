@@ -36,14 +36,14 @@ class ProdukController extends Controller
     {
         $produk = Produk::create($request->validated());
 
-        return back()->with('sukses', "Produk {$produk->nama_produk} sudah ditambahkan.");
+        return back()->with('sukses', "Produk {$produk->nama_produk} berhasil ditambahkan.");
     }
 
     public function update(SimpanProdukRequest $request, Produk $produk): RedirectResponse
     {
         $produk->update($request->validated());
 
-        return back()->with('sukses', "Produk {$produk->nama_produk} sudah diperbarui.");
+        return back()->with('sukses', "Produk {$produk->nama_produk} berhasil diperbarui.");
     }
 
     public function destroy(Produk $produk): RedirectResponse
@@ -55,6 +55,6 @@ class ProdukController extends Controller
         $nama = $produk->nama_produk;
         $produk->delete();
 
-        return back()->with('sukses', "Produk {$nama} sudah dihapus.");
+        return back()->with('sukses', "Produk {$nama} berhasil dihapus.");
     }
 }

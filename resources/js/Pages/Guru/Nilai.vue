@@ -1,4 +1,5 @@
 <script setup>
+import { konfirmasi } from '../../konfirmasi';
 import TabHalaman from '../../Components/TabHalaman.vue';
 import { tabNilai } from '../../nilai';
 import { computed, reactive, ref } from 'vue';
@@ -50,8 +51,8 @@ const form = useForm({
 const pesanLokal = ref('');
 const pesanServer = computed(() => Object.values(form.errors)[0] ?? '');
 
-const ganti = (kunci, e) => {
-    if (kotor.value && !window.confirm('Nilai yang Anda ketik belum disimpan dan akan hilang jika pilihan diganti. Lanjutkan?')) {
+const ganti = async (kunci, e) => {
+    if (kotor.value && !(await konfirmasi('Nilai yang Anda ketik belum disimpan dan akan hilang jika pilihan diganti. Lanjutkan?', { judul: 'Nilai belum disimpan', ya: 'Ya, lanjutkan' }))) {
         e.target.value = props.filter[kunci];
         return;
     }

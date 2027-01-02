@@ -77,7 +77,7 @@ class GuruController extends Controller
             ]);
         });
 
-        return redirect('/admin/guru')->with('sukses', "Guru {$data['nama']} sudah ditambahkan.");
+        return redirect('/admin/guru')->with('sukses', "Guru {$data['nama']} berhasil ditambahkan.");
     }
 
     /** Detail (profil) guru: hanya baca. Pengubahan lewat tombol "Ubah data". */
@@ -162,7 +162,7 @@ class GuruController extends Controller
             }
         });
 
-        return redirect("/admin/guru/{$guru->id}")->with('sukses', "Data guru {$data['nama']} sudah diperbarui.");
+        return redirect("/admin/guru/{$guru->id}")->with('sukses', "Data guru {$data['nama']} berhasil diperbarui.");
     }
 
     public function destroy(Guru $guru): RedirectResponse
@@ -184,7 +184,7 @@ class GuruController extends Controller
             $user?->delete();
         });
 
-        return back()->with('sukses', "Guru {$nama} sudah dihapus.");
+        return back()->with('sukses', "Guru {$nama} berhasil dihapus.");
     }
 
     private function buatAkun(array $data): User

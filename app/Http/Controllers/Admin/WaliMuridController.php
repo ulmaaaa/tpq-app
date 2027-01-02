@@ -58,7 +58,7 @@ class WaliMuridController extends Controller
     {
         $wali = WaliMurid::create($request->validated());
 
-        return redirect('/admin/wali-murid')->with('sukses', "Wali {$wali->nama} sudah ditambahkan.");
+        return redirect('/admin/wali-murid')->with('sukses', "Wali {$wali->nama} berhasil ditambahkan.");
     }
 
     /** Detail (profil) wali: hanya baca. Pengubahan lewat tombol "Ubah data". */
@@ -108,7 +108,7 @@ class WaliMuridController extends Controller
     {
         $wali->update($request->validated());
 
-        return redirect("/admin/wali-murid/{$wali->id}")->with('sukses', "Data wali {$wali->nama} sudah diperbarui.");
+        return redirect("/admin/wali-murid/{$wali->id}")->with('sukses', "Data wali {$wali->nama} berhasil diperbarui.");
     }
 
     public function destroy(WaliMurid $wali): RedirectResponse
@@ -126,6 +126,6 @@ class WaliMuridController extends Controller
         $nama = $wali->nama;
         $wali->delete();
 
-        return back()->with('sukses', "Wali {$nama} sudah dihapus.");
+        return back()->with('sukses', "Wali {$nama} berhasil dihapus.");
     }
 }
